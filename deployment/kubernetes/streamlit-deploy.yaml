@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: streamlit
+  name: streamlit
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: streamlit
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: streamlit
+    spec:
+      containers:
+      - image: krischad/streamlit:latest
+        name: streamlit
+        ports:
+        - containerPort: 8501
+        resources: {}
+        env:
+        - name: API_URL
+          value: http://model:8000
+status: {}
